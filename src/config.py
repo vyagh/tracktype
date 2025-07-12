@@ -11,7 +11,7 @@ SCALER_PATH = os.path.join(MODEL_DIR, "scaler.joblib")
 LABEL_ENCODER_PATH = os.path.join(MODEL_DIR, "label_encoder.joblib")
 
 SAMPLE_RATE = 22050
-DURATION = 30  # seconds, full GTZAN clip length
+DURATION = 3  # seconds, matches the GTZAN 3-sec clips used for training
 
 GENRES = [
     "blues", "classical", "country", "disco", "hiphop",

@@ -21,12 +21,12 @@ def train(csv_path: Optional[str] = None):
     """Train XGBoost on the GTZAN feature CSV and save the artifacts."""
 
     if csv_path is None:
-        csv_path = os.path.join(DATA_DIR, "features_30_sec.csv")
+        csv_path = os.path.join(DATA_DIR, "features_3_sec.csv")
 
     if not os.path.exists(csv_path):
         raise FileNotFoundError(
             f"Dataset not found at {csv_path}.\n"
-            f"Place features_30_sec.csv inside '{DATA_DIR}/'"
+            f"Place features_3_sec.csv inside '{DATA_DIR}/'"
         )
 
     print(f"Loading dataset from {csv_path}")
@@ -98,7 +98,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Train the genre classifier.")
     parser.add_argument(
         "--csv", type=str, default=None,
-        help="Path to a GTZAN feature CSV (default: data/features_30_sec.csv)",
+        help="Path to a GTZAN feature CSV (default: data/features_3_sec.csv)",
     )
     args = parser.parse_args()
     train(csv_path=args.csv)
