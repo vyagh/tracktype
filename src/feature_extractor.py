@@ -1,5 +1,8 @@
 """Extract audio features using librosa to match the GTZAN dataset columns."""
 
+import os
+import warnings
+
 import numpy as np
 import librosa
 import pandas as pd
@@ -55,7 +58,39 @@ def _extract_from_signal(y, sr):
 
 
 def extract_features(file_path, duration=DURATION):
-    """Load an audio file and return a feature DataFrame."""
-    y, sr = librosa.load(file_path, sr=SAMPLE_RATE, duration=duration)
-    features = _extract_from_signal(y, sr)
-    return pd.DataFrame([features], columns=FEATURE_COLUMNS)
+    """Load an audio file, split into segments, and return a feature DataFrame.
+
+    Long files are split into non-overlapping `duration`-second segments so the
+    features match the training data distribution. Returns one row per segment.
+    """
+    if not os.path.isfile(file_path):
+        raise FileNotFoundError(f"Audio file not found: {file_path}")
+
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            y_full, sr = librosa.load(file_path, sr=SAMPLE_RATE, duration=None)
+    except Exception as exc:
+        msg = str(exc).strip()
+        raise RuntimeError(
+            f"Could not decode '{file_path}'. "
+            f"{'(' + msg + ') ' if msg else ''}"
+            "Is it a valid audio file?"
+        ) from exc
+
+    seg_len = sr * duration
+    rows = []
+
+    for start in range(0, len(y_full), seg_len):
+        seg = y_full[start : start + seg_len]
+        if len(seg) < seg_len * 0.5:
+            continue  # skip very short tail segments
+        if len(seg) < seg_len:
+            seg = np.pad(seg, (0, seg_len - len(seg)))
+        rows.append(_extract_from_signal(seg, sr))
+
+    # fallback: if the file is shorter than one full segment
+    if not rows:
+        rows.append(_extract_from_signal(y_full, sr))
+
+    return pd.DataFrame(rows, columns=FEATURE_COLUMNS)
