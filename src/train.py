@@ -26,7 +26,8 @@ def train(csv_path: Optional[str] = None):
     if not os.path.exists(csv_path):
         raise FileNotFoundError(
             f"Dataset not found at {csv_path}.\n"
-            f"Place features_3_sec.csv inside '{DATA_DIR}/'"
+            f"Place features_3_sec.csv inside '{DATA_DIR}/' or run: "
+            "python -m src.download_data"
         )
 
     print(f"Loading dataset from {csv_path}")
