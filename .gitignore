@@ -9,8 +9,6 @@ venv/
 
 .DS_Store
 
-models/*.joblib
-
 data/*.csv
 data/*.zip
 data/sample_audio/
