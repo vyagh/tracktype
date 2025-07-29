@@ -96,7 +96,7 @@ def train(csv_path: Optional[str] = None):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Train the genre classifier.")
+    parser = argparse.ArgumentParser(description="Train the TrackType classifier.")
     parser.add_argument(
         "--csv", type=str, default=None,
         help="Path to a GTZAN feature CSV (default: data/features_3_sec.csv)",

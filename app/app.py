@@ -1,4 +1,4 @@
-"""Streamlit web app for genre classification."""
+"""Streamlit web app for TrackType."""
 
 import sys
 import os
@@ -20,9 +20,9 @@ from src.feature_extractor import extract_features  # noqa: E402
 from src.model import predict  # noqa: E402
 from src.config import SAMPLE_RATE  # noqa: E402
 
-st.set_page_config(page_title="Genre Classifier", layout="centered")
+st.set_page_config(page_title="TrackType", layout="centered")
 
-st.title("Genre Classifier")
+st.title("TrackType")
 st.caption("Upload a song and find out what genre it is.")
 
 uploaded_file = st.file_uploader(
